@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>LAB01P01 — Pedido de Pizza</title>
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <div class="barra_superior">
+      <h1 class="titulo_principal">Formulario de Pedido de Pizza</h1>
+    </div>
+
+    <div class="contenedor_formulario">
+      <!-- DATOS DEL CLIENTE -->
+      <div class="bloque">
+        <div class="bloque_titulo">Datos del Cliente</div>
+        <form id="formPedido" class="formulario">
+          <div class="fila_triple">
+            <div class="fila">
+              <div class="campo">
+                <label for="cliente" class="etiqueta">Nombre Cliente</label>
+                <input type="text" id="cliente" class="input" placeholder="Nombre completo" required />
+              </div>
+            </div>
+            <div class="fila">
+              <div class="campo">
+                <label for="telefono" class="etiqueta">Teléfono</label>
+                <input type="tel" id="telefono" class="input" placeholder="Ej. 7777-7777" required />
+              </div>
+            </div>
+            <div class="fila">
+              <div class="campo">
+                <label for="direccion" class="etiqueta">Dirección</label>
+                <input type="text" id="direccion" class="input" placeholder="Dirección de entrega" required />
+              </div>
+            </div>
+          </div>
+
+          <!-- PIZZAS SOLICITADAS -->
+          <div class="bloque">
+            <div class="bloque_titulo amarillo">Pizzas Solicitadas</div>
+            <div class="fila_triple">
+              <div class="fila">
+                <div class="campo">
+                  <label for="pizzaCantidad" class="etiqueta">Cantidad</label>
+                  <input id="pizzaCantidad" class="input" type="number" min="1" value="1" />
+                </div>
+              </div>
+              <div class="fila">
+                <div class="campo">
+                  <label for="pizzaEspecialidad" class="etiqueta">Especialidad</label>
+                  <select id="pizzaEspecialidad" class="input">
+                    <option value="Hawaiana">Hawaiana</option>
+                    <option value="Pepperoni">Pepperoni</option>
+                    <option value="Suprema">Suprema</option>
+                    <option value="Vegetariana">Vegetariana</option>
+                  </select>
+                </div>
+              </div>
+              <div class="fila">
+                <div class="campo">
+                  <label for="pizzaTamano" class="etiqueta">Tamaño</label>
+                  <select id="pizzaTamano" class="input">
+                    <option value="Personal" data-precio="5">Personal $5.00</option>
+                    <option value="Mediana" data-precio="8">Mediana $8.00</option>
+                    <option value="Familiar" data-precio="9">Familiar $9.00</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="fila">
+              <div class="campo">
+                <span class="etiqueta">Ingredientes Extras</span>
+                <div class="checks">
+                  <label class="check"><input type="checkbox" class="extra" value="Queso Extra" data-precio="1" /> Queso Extra $1.00</label>
+                  <label class="check"><input type="checkbox" class="extra" value="Tocino" data-precio="1.5" /> Tocino $1.50</label>
+                  <label class="check"><input type="checkbox" class="extra" value="Hongos" data-precio="0.75" /> Hongos $0.75</label>
+                </div>
+              </div>
+            </div>
+            <div class="fila">
+              <button type="button" id="agregarPizza" class="btn-primario">Agregar Pizza</button>
+            </div>
+          </div>
+
+          <!-- BEBIDAS SOLICITADAS -->
+          <div class="bloque">
+            <div class="bloque_titulo celeste">Bebidas Solicitadas</div>
+            <div class="fila_triple">
+              <div class="fila">
+                <div class="campo">
+                  <label for="bebidaTipo" class="etiqueta">Bebida</label>
+                  <select id="bebidaTipo" class="input">
+                    <option value="Coca Cola" data-precio="3.5">Coca Cola</option>
+                    <option value="Sprite" data-precio="3.25">Sprite</option>
+                    <option value="Agua" data-precio="1.5">Agua</option>
+                  </select>
+                </div>
+              </div>
+              <div class="fila">
+                <div class="campo">
+                  <label for="bebidaCantidad" class="etiqueta">Cantidad</label>
+                  <input id="bebidaCantidad" class="input" type="number" min="1" value="1" />
+                </div>
+              </div>
+            </div>
+            <div class="fila">
+              <button type="button" id="agregarBebida" class="btn-secundario">Agregar Bebida</button>
+            </div>
+          </div>
+
+          <!-- RESUMEN -->
+          <div class="bloque">
+            <div class="bloque_titulo verde">Resumen del Pedido</div>
+            <div class="tabla_resumen">
+              <table class="tabla">
+                <thead>
+                  <tr>
+                    <th>Tipo</th>
+                    <th>Descripción</th>
+                    <th>Cantidad</th>
+                    <th>Precio Unitario</th>
+                    <th>Subtotal</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody class="reservas">
+                  <!-- Filas dinámicas -->
+                </tbody>
+              </table>
+              <div class="total_linea">
+                <span>Total:</span>
+                <strong id="totalGeneral">$0.00</strong>
+              </div>
+              <div class="fila">
+                <button type="submit" id="btnGuardar" class="btn-primario">Confirmar Pedido</button>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <footer>
+        <p>Mario Edgardo Villeda Alabi</p>
+        <p>Luis Felipe Balcáceres Silvestre</p>
+      </footer>
+    </div>
+
+    <script src="./js/app.js"></script>
+  </body>
+</html>
